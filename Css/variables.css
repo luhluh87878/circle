@@ -1,0 +1,184 @@
+/* =========================================
+   Slitherlink Generator
+   Design Tokens
+   ========================================= */
+
+:root {
+  /* -----------------------------------------
+     Colors
+     ----------------------------------------- */
+
+  --color-bg: #f4f4f0;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f8f8f5;
+  --color-surface-muted: #eeeeea;
+
+  --color-text: #20211f;
+  --color-text-secondary: #686a65;
+  --color-text-muted: #92948e;
+
+  --color-border: #e4e5df;
+  --color-border-strong: #cfd1c9;
+
+  --color-primary: #252723;
+  --color-primary-hover: #41443e;
+  --color-primary-soft: #e9eae4;
+
+  --color-accent: #a6a995;
+  --color-accent-soft: #eff0e9;
+
+  --color-success: #557b62;
+  --color-success-soft: #eaf1eb;
+
+  --color-warning: #a77b37;
+  --color-warning-soft: #f6f0e4;
+
+  --color-danger: #b34e48;
+  --color-danger-soft: #f8ecea;
+
+  /* -----------------------------------------
+     Typography
+     ----------------------------------------- */
+
+  --font-sans:
+    "Inter",
+    "Noto Sans TC",
+    "PingFang TC",
+    "Microsoft JhengHei",
+    sans-serif;
+
+  --font-mono:
+    "SFMono-Regular",
+    Consolas,
+    "Liberation Mono",
+    monospace;
+
+  --font-size-xs: 0.6875rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.9375rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-2xl: 1.875rem;
+  --font-size-3xl: 2.5rem;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.8;
+
+  /* -----------------------------------------
+     Spacing
+     ----------------------------------------- */
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 1.75rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* -----------------------------------------
+     Layout
+     ----------------------------------------- */
+
+  --page-width: 1180px;
+  --content-width: 100%;
+  --header-height: 76px;
+
+  --settings-column: 350px;
+  --workspace-gap: 24px;
+
+  /* -----------------------------------------
+     Borders and Radius
+     ----------------------------------------- */
+
+  --border-width: 1px;
+  --border-style: solid;
+
+  --radius-xs: 4px;
+  --radius-sm: 7px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 999px;
+
+  /* -----------------------------------------
+     Shadows
+     ----------------------------------------- */
+
+  --shadow-none: none;
+
+  --shadow-card:
+    0 2px 8px rgba(30, 32, 26, 0.025),
+    0 12px 32px rgba(30, 32, 26, 0.025);
+
+  --shadow-dropdown:
+    0 8px 24px rgba(30, 32, 26, 0.10);
+
+  --shadow-focus:
+    0 0 0 3px rgba(166, 169, 149, 0.25);
+
+  /* -----------------------------------------
+     Transitions
+     ----------------------------------------- */
+
+  --transition-fast: 140ms ease;
+  --transition-normal: 220ms ease;
+  --transition-slow: 360ms ease;
+
+  /* -----------------------------------------
+     Z-index
+     ----------------------------------------- */
+
+  --z-base: 1;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-overlay: 50;
+  --z-modal: 100;
+
+  /* -----------------------------------------
+     Component aliases
+     ----------------------------------------- */
+
+  --page-bg: var(--color-bg);
+  --panel-bg: var(--color-surface);
+  --input-bg: var(--color-surface-soft);
+
+  --button-primary-bg: var(--color-primary);
+  --button-primary-text: #ffffff;
+
+  --button-secondary-bg: var(--color-surface);
+  --button-secondary-text: var(--color-text);
+
+  --focus-color: var(--color-accent);
+}
+
+/* -----------------------------------------
+   Global Theme
+   ----------------------------------------- */
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+}
+
+/* -----------------------------------------
+   Selection
+   ----------------------------------------- */
+
+::selection {
+  background: #dfe2d5;
+  color: #20211f;
+}
