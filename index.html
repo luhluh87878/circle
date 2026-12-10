@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="隨機生成具有唯一解的數迴（Slitherlink）邏輯謎題，支援多種棋盤尺寸與 PDF 輸出。"
+  >
+
+  <meta name="theme-color" content="#f5f5f2">
+
+  <title>Slitherlink Generator｜數迴題目生成器</title>
+
+  <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="./css/reset.css">
+  <link rel="stylesheet" href="./css/variables.css">
+  <link rel="stylesheet" href="./css/layout.css">
+  <link rel="stylesheet" href="./css/components.css">
+  <link rel="stylesheet" href="./css/responsive.css">
+
+  <!-- 固定版本 jsPDF，避免未指定版本造成相容性變動 -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"
+    defer
+  ></script>
+
+  <script type="module" src="./js/app.js"></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- 頁首 -->
+    <header class="site-header">
+      <div class="header-inner">
+
+        <a class="brand" href="./" aria-label="回到首頁">
+          <span class="brand-mark" aria-hidden="true">
+            <svg
+              viewBox="0 0 40 40"
+              width="36"
+              height="36"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M8 8H32V32H8V8Z"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M8 20H20V8M20 32V20H32"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <circle cx="20" cy="20" r="2.5" fill="currentColor"/>
+            </svg>
+          </span>
+
+          <span class="brand-text">
+            <strong>SLITHERLINK</strong>
+            <small>PUZZLE GENERATOR</small>
+          </span>
+        </a>
+
+        <div class="header-meta">
+          <span class="version-label">VERSION 1.0</span>
+          <span class="header-description">數迴隨機題目生成器</span>
+        </div>
+
+      </div>
+    </header>
+
+    <!-- 主內容 -->
+    <main class="main-content">
+
+      <!-- 標題區 -->
+      <section class="hero-section">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-line"></span>
+          LOGIC PUZZLE WORKSHOP
+        </div>
+
+        <h1>
+          建立你的
+          <span class="heading-accent">數迴題目</span>
+        </h1>
+
+        <p class="hero-description">
+          隨機生成封閉迴路，移除線索並驗證唯一解。
+          將生成結果整理成可列印的題目與答案。
+        </p>
+      </section>
+
+      <!-- 主要工作區 -->
+      <div class="workspace">
+
+        <!-- 左側設定區 -->
+        <section
+          class="panel settings-panel"
+          id="settings-panel"
+          aria-labelledby="settings-heading"
+        >
+          <div class="panel-heading">
+            <div>
+              <span class="section-index">01 / CONFIGURATION</span>
+              <h2 id="settings-heading">生成設定</h2>
+            </div>
+
+            <span class="panel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22">
+                <path
+                  d="M4 7H20M4 12H20M4 17H20"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <circle cx="9" cy="7" r="2" fill="var(--panel-bg)" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="15" cy="12" r="2" fill="var(--panel-bg)" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="8" cy="17" r="2" fill="var(--panel-bg)" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </span>
+          </div>
+
+          <div class="form-section">
+
+            <!-- 棋盤尺寸 -->
+            <div class="form-group">
+              <div class="form-label-row">
+                <label>棋盤尺寸</label>
+                <span class="field-hint">5 × 5 至 50 × 50</span>
+              </div>
+
+              <div class="dimension-inputs">
+
+                <div class="dimension-field">
+                  <label for="board-width">寬度</label>
+                  <input
+                    id="board-width"
+                    name="width"
+                    type="number"
+                    min="5"
+                    max="50"
+                    step="1"
+                    value="20"
+                    inputmode="numeric"
+                  >
+                </div>
+
+                <span class="dimension-separator" aria-hidden="true">
+                  ×
+                </span>
+
+                <div class="dimension-field">
+                  <label for="board-height">高度</label>
+                  <input
+                    id="board-height"
+                    name="height"
+                    type="number"
+                    min="5"
+                    max="50"
+                    step="1"
+                    value="20"
+                    inputmode="numeric"
+                  >
+                </div>
+
+              </div>
+
+              <div class="preset-sizes">
+                <span class="preset-label">快速選擇</span>
+
+                <div class="preset-buttons">
+                  <button type="button" data-size="15">15</button>
+                  <button type="button" data-size="20" class="selected">20</button>
+                  <button type="button" data-size="25">25</button>
+                  <button type="button" data-size="30">30</button>
+                  <button type="button" data-size="40">40</button>
+                  <button type="button" data-size="50">50</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <!-- 線索密度 -->
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="density">線索密度</label>
+                <span class="field-hint">決定保留的數字比例</span>
+              </div>
+
+              <select id="density" name="density">
+                <option value="high">較多線索 · 75%</option>
+                <option value="normal" selected>一般 · 55%</option>
+                <option value="low">較少線索 · 40%</option>
+              </select>
+
+              <div class="density-description">
+                <span class="density-indicator"></span>
+                <span>線索越少，通常需要更多推理。</span>
+              </div>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <!-- 生成數量 -->
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="puzzle-count">生成數量</label>
+                <span class="field-hint">最多 20 題</span>
+              </div>
+
+              <select id="puzzle-count" name="count">
+                <option value="1" selected>1 題</option>
+                <option value="5">5 題</option>
+                <option value="10">10 題</option>
+                <option value="20">20 題</option>
+              </select>
+            </div>
+
+            <div class="form-divider"></div>
+
+            <!-- 隨機種子 -->
+            <div class="form-group">
+              <div class="form-label-row">
+                <label for="random-seed">隨機種子</label>
+                <span class="field-hint">選填</span>
+              </div>
+
+              <input
+                id="random-seed"
+                name="seed"
+                type="text"
+                inputmode="numeric"
+                placeholder="留空則自動隨機"
+                autocomplete="off"
+              >
+
+              <p class="field-description">
+                輸入相同種子與設定，可重現相同的隨機生成流程。
+              </p>
+            </div>
+
+          </div>
+
+          <!-- 生成按鈕 -->
+          <div class="settings-actions">
+            <button
+              id="generate-button"
+              class="button button-primary"
+              type="button"
+            >
+              <span class="button-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19">
+                  <path
+                    d="M12 3V7M12 17V21M3 12H7M17 12H21M5.64 5.64L8.47 8.47M15.53 15.53L18.36 18.36M18.36 5.64L15.53 8.47M8.47 15.53L5.64 18.36"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </span>
+
+              <span>開始生成</span>
+
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+
+            <p class="action-caption">
+              每道題目都必須通過唯一解搜尋與獨立驗證。
+            </p>
+          </div>
+        </section>
+
+        <!-- 右側結果區 -->
+        <section class="results-column">
+
+          <!-- 生成狀態 -->
+          <section
+            class="panel progress-panel"
+            aria-labelledby="progress-heading"
+          >
+            <div class="panel-heading">
+              <div>
+                <span class="section-index">02 / GENERATION</span>
+                <h2 id="progress-heading">生成狀態</h2>
+              </div>
+
+              <span
+                id="generation-status"
+                class="status-label"
+                role="status"
+                aria-live="polite"
+              >
+                等待生成
+              </span>
+            </div>
+
+            <div class="progress-content">
+
+              <div class="progress-topline">
+                <span id="progress-text">等待開始</span>
+                <span class="progress-percentage">0%</span>
+              </div>
+
+              <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="生成進度"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div
+                  id="progress-bar"
+                  class="progress-fill"
+                  style="width: 0%"
+                ></div>
+              </div>
+
+              <progress
+                id="generation-progress"
+                value="0"
+                max="100"
+                hidden
+              >
+                0%
+              </progress>
+
+              <div class="progress-footer">
+                <span>BACKGROUND COMPUTATION</span>
+
+                <button
+                  id="cancel-button"
+                  class="button button-text"
+                  type="button"
+                  disabled
+                >
+                  取消生成
+                </button>
+              </div>
+
+            </div>
+
+            <div
+              id="error-message"
+              class="error-message"
+              role="alert"
+              aria-live="assertive"
+              hidden
+            ></div>
+          </section>
+
+          <!-- 題目結果 -->
+          <section
+            class="panel result-panel"
+            id="result-panel"
+            aria-labelledby="result-heading"
+          >
+            <div class="panel-heading">
+              <div>
+                <span class="section-index">03 / PUZZLE COLLECTION</span>
+                <h2 id="result-heading">生成結果</h2>
+              </div>
+
+              <div class="result-counter">
+                <strong id="result-count">0</strong>
+                <span>PUZZLES</span>
+              </div>
+            </div>
+
+            <div class="result-content">
+
+              <div
+                id="result-list"
+                class="result-list"
+                aria-label="已生成題目列表"
+              >
+                <div class="empty-state">
+                  <div class="empty-state-icon" aria-hidden="true">
+                    <svg viewBox="0 0 64 64" width="58" height="58">
+                      <rect
+                        x="9"
+                        y="9"
+                        width="46"
+                        height="46"
+                        rx="2"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                      />
+                      <path
+                        d="M24.3 9V55M40 9V55M9 24.3H55M9 40H55"
+                        stroke="currentColor"
+                        stroke-width="1"
+                        opacity=".65"
+                      />
+                      <path
+                        d="M24.3 24.3H40V40H24.3V24.3Z"
+                        fill="currentColor"
+                        opacity=".12"
+                      />
+                    </svg>
+                  </div>
+
+                  <strong>尚無生成結果</strong>
+
+                  <span>
+                    設定棋盤參數後，開始建立你的第一道數迴題目。
+                  </span>
+                </div>
+              </div>
+
+              <!-- 預覽 -->
+              <div class="preview-section">
+                <div class="preview-heading">
+                  <h3 id="preview-title">題目預覽</h3>
+                  <span class="preview-tag">PUZZLE VIEW</span>
+                </div>
+
+                <div
+                  id="puzzle-preview"
+                  class="puzzle-preview"
+                  aria-label="數迴題目預覽"
+                >
+                  <div class="preview-placeholder">
+                    <span>等待題目生成</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </section>
+
+        </section>
+      </div>
+
+      <!-- PDF 輸出區 -->
+      <section
+        class="panel export-panel"
+        aria-labelledby="export-heading"
+      >
+        <div class="panel-heading">
+          <div>
+            <span class="section-index">04 / DOCUMENT EXPORT</span>
+            <h2 id="export-heading">PDF 輸出</h2>
+          </div>
+
+          <span class="export-format">PDF</span>
+        </div>
+
+        <div class="export-content">
+
+          <div class="export-description">
+            <strong>題目與答案配對輸出</strong>
+            <p>
+              每道題目與對應解答相鄰排列，方便雙面列印與批改。
+            </p>
+          </div>
+
+          <div class="export-settings">
+
+            <div class="export-field">
+              <label for="pdf-paper">紙張</label>
+
+              <select id="pdf-paper">
+                <option value="A4" selected>A4</option>
+                <option value="A3">A3</option>
+              </select>
+            </div>
+
+            <div class="export-field">
+              <label for="pdf-orientation">方向</label>
+
+              <select id="pdf-orientation">
+                <option value="portrait" selected>直向</option>
+                <option value="landscape">橫向</option>
+              </select>
+            </div>
+
+          </div>
+
+          <div class="export-options">
+            <span class="export-options-title">頁面欄位</span>
+
+            <label class="checkbox-option">
+              <input
+                id="show-name-field"
+                type="checkbox"
+                checked
+              >
+              <span class="custom-checkbox"></span>
+              姓名欄
+            </label>
+
+            <label class="checkbox-option">
+              <input
+                id="show-date-field"
+                type="checkbox"
+                checked
+              >
+              <span class="custom-checkbox"></span>
+              日期欄
+            </label>
+
+            <label class="checkbox-option">
+              <input
+                id="show-seed-field"
+                type="checkbox"
+              >
+              <span class="custom-checkbox"></span>
+              隨機種子
+            </label>
+          </div>
+
+          <div class="export-actions">
+            <button
+              id="export-button"
+              class="button button-secondary"
+              type="button"
+              disabled
+            >
+              <span aria-hidden="true">↓</span>
+              <span>匯出 PDF</span>
+            </button>
+
+            <p class="export-note">
+              題目與解答各佔一頁，依序交錯排列。
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 規則說明 -->
+      <section class="principle-section">
+        <div class="principle-heading">
+          <span class="section-index">GENERATION PRINCIPLES</span>
+          <h2>生成原則</h2>
+        </div>
+
+        <div class="principle-grid">
+
+          <article class="principle-item">
+            <span class="principle-number">01</span>
+            <strong>封閉迴路</strong>
+            <p>
+              從隨機路徑建立合法的單一封閉迴路。
+            </p>
+          </article>
+
+          <article class="principle-item">
+            <span class="principle-number">02</span>
+            <strong>線索移除</strong>
+            <p>
+              依照指定密度逐步移除數字線索。
+            </p>
+          </article>
+
+          <article class="principle-item">
+            <span class="principle-number">03</span>
+            <strong>唯一解搜尋</strong>
+            <p>
+              每次移除後重新搜尋，確保題目只有一組解。
+            </p>
+          </article>
+
+          <article class="principle-item">
+            <span class="principle-number">04</span>
+            <strong>獨立驗證</strong>
+            <p>
+              最終解答必須通過獨立驗證，才會輸出。
+            </p>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 頁尾 -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>SLITHERLINK GENERATOR</span>
+        <span>PURE FRONTEND · GITHUB PAGES</span>
+        <span>VERSION 1.0.0</span>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
